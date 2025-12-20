@@ -1,3 +1,5 @@
+@props(['titulo' =>  config('app.name', 'Ssitema Umbral') ])
+
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
@@ -5,7 +7,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ $titulo }}</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -17,15 +19,22 @@
         <!-- Styles -->
         @livewireStyles
     </head>
-    <body class="font-sans antialiased bg-gray-50">
+    <body class="font-sans antialiased">
+        
         @include('layouts.includes.admin.navigation')
 
         @include('layouts.includes.admin.sidebar')
 
         <div class="p-4 sm:ml-64 mt-14">
-            <!-- <div class="mt-14"> -->
-                {{$slot}}
-            <!-- </div> -->
+            <nav class="mb-4 flex items-center">
+                <h6 class="font-bold"> {{ $titulo }} </h6>
+                @isset($action )
+                    <div class="ml-auto">
+                        {{ $action }}
+                    </div>
+                @endisset
+            </nav>
+            {{$slot}}
         </div>
 
         @stack('modals')
