@@ -6,5 +6,6 @@
     <x-slot name="action">
         holas
     </x-slot>
-    aaaaaaa
+    
+    <x-wire-button> Prueba </x-wire-button>
 </x-admin-layout>
