@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('details', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('sale_id')->constrained('sales');
+            $table->morphs('salable');
+            $table->integer('quantity')->default(0);
+            $table->decimal('paid',10,2)->default(0.00);
+            $table->decimal('subtotal',10,2)->default(0.00);
             $table->timestamps();
         });
     }

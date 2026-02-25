@@ -1,5 +1,5 @@
 @php
-    $titulo = 'Dashboardddd';
+    $titulo = 'Dashboard';
 @endphp
 
 <x-admin-layout :titulo="$titulo">

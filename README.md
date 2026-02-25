@@ -59,3 +59,9 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Promps
+
+tengo tres tablas, cargos, ventas y distribucion; distribucion hace referencia al sitio que se esta comprando (un asiento en un teatro) cargos hace referencia a la pension o matricula que se esta pagando y venta guarda las ventas que puede tener en sus detalles la compra de un asiento en una obra o el pago de matricula y primra cuota de un taller del negocio que usa esta bdd; la duda la tabla detalles puede usar realciones polimorficas para no crear una columnas cargo_id y ditribucion_id?
+
+Te cuento mi laravel, es el 12, es el mas reciente, y estoy usando un libreria llamada: laravel-livewire-tables que me permite crear componentes como estos: app\Livewire\FilmTable.php ;dicho componente muestra una tabla con todos los films, y llama a la vista actions cuando se clica en los botones de edicion, y justo ahí creo que se envía el film seleccionado, con el segundo parametro de route pero el error creo que dice que no llega dicho parametro o llega null en este vista: resources\views\admin\films\actions.blade.php

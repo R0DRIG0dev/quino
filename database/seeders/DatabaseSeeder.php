@@ -13,11 +13,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
         User::factory()->create([
             'name' => 'Test User',
-            'email' => 'test@example.com',
+            'email' => 'adamtorres.cip@gmail.com',
+            'password' => bcrypt('12345678'),
+        ]);
+
+        $this->call([
+            ProductionSeeder::class,
+            FilmSeeder::class,
         ]);
     }
 }

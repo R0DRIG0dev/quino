@@ -10,6 +10,7 @@ class Production extends Model
         'name',
         'capacity',
         'reserved',
+        'audit'
     ];
 
     //relacion con las zonas

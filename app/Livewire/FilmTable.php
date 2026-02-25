@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Livewire;
+
+use Rappasoft\LaravelLivewireTables\DataTableComponent;
+use Rappasoft\LaravelLivewireTables\Views\Column;
+use App\Models\Film;
+
+class FilmTable extends DataTableComponent
+{
+    protected $model = Film::class;
+
+    public function configure(): void
+    {
+        $this->setPrimaryKey('id');
+        // $this->setDefaultSort('id','desc');
+    }
+
+    public function columns(): array
+    {
+        return [
+            Column::make("id", "id"),
+                // ->hideIf(true),
+            Column::make("Titulo", "name")
+                ->sortable()->searchable(),
+            Column::make("Duración", "duration")
+                ->sortable(),
+            Column::make("Capacidad", "capacity")
+                ->sortable(),
+            Column::make("Precio regular", "regular_price")
+                ->sortable(),
+            Column::make("Gratuito", "is_free")
+                ->format(fn ($value, $row) => $value == '1' 
+                    ? '<span class="text-green-600 font-bold">Sí</span>' 
+                    : '<span class="text-red-600 font-bold">No</span>')
+                ->html(),
+            Column::make('Acciones')->label(function($row){
+                return view('admin.films.actions',['film'=>$row]);
+            })
+        ];
+    }
+}

@@ -12,4 +12,11 @@ class Booking extends Model
         'film_id',
         'seat_id',
     ];
+
+    // la relacion muchos a muchos de reservas y ventas se rompe con:
+    public function sales(){
+        return $this->morphToMany(Sale::class,'salable')
+                    ->withPivot('quantity','paid','subtotal')
+                    ->withTimestamp();
+    }
 }
