@@ -1,4 +1,4 @@
-@props(['titulo' =>  config('app.name', 'Ssitema Umbral') ])
+@props(['titulo' =>  config('app.name', 'Sistema Umbral') ])
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -12,6 +12,9 @@
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+
+        <!-- SweetAlert2 -->
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
         <!-- wireui -->
         <wireui:scripts />
@@ -45,5 +48,14 @@
         @livewireScripts
 
         <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+
+        @if (session('swal'))
+            <script>
+                Swal.fire(@json(session('swal')));
+            </script>
+        @endif
+
+        @stack('js')
+
     </body>
 </html>

@@ -53,12 +53,12 @@
                             <ul id="dropdown-example" class="hidden py-2 space-y-2">
                                 @foreach ($link['submenu'] as $item)
                                     <li>
-                                        <a href="{{ $item['href'] }}" class="pl-10 flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">{{$item['name']}}</a>
+                                        <a wire:navigate href="{{ $item['href'] }}" class="pl-10 flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">{{$item['name']}}</a>
                                     </li>
                                 @endforeach
                             </ul>
                         @else
-                            <a href="{{ $link['href'] }}" class="flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group {{ $link['active'] ? 'bg-gray-100' : '' }} ">
+                            <a wire:navigate href="{{ $link['href'] }}" class="flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group {{ $link['active'] ? 'bg-gray-100' : '' }} ">
                                 {!! $link['svg'] !!}
                                 <span class="ms-3">{{$link['name']}}</span>
                             </a>

@@ -13,14 +13,20 @@ class FilmTable extends DataTableComponent
     public function configure(): void
     {
         $this->setPrimaryKey('id');
-        // $this->setDefaultSort('id','desc');
+        $this->setDefaultSort('id','desc');
+    }
+
+    public function confirmDelete($id)
+    {
+        Film::findOrFail($id)->delete();
     }
 
     public function columns(): array
     {
         return [
-            Column::make("id", "id"),
-                // ->hideIf(true),
+            Column::make("id", "id")
+                ->sortable()
+                ->hideIf(true),
             Column::make("Titulo", "name")
                 ->sortable()->searchable(),
             Column::make("Duración", "duration")
