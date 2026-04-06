@@ -67,10 +67,8 @@ tengo tres tablas, cargos, ventas y distribucion; distribucion hace referencia a
 Te cuento mi laravel, es el 12, es el mas reciente, y estoy usando un libreria llamada: laravel-livewire-tables que me permite crear componentes como estos: app\Livewire\FilmTable.php ;dicho componente muestra una tabla con todos los films, y llama a la vista actions cuando se clica en los botones de edicion, y justo ahí creo que se envía el film seleccionado, con el segundo parametro de route pero el error creo que dice que no llega dicho parametro o llega null en este vista: resources\views\admin\films\actions.blade.php
 
 -sobre el despues del login
-Tengo un proyecto de Laravel 12 con las livewire, te explico de que va para que luego me ayudes con un problema que tengo, después de logearte se nos redirecciona a la vista: resources\views\admin\dashboard.blade.php, que en su interior se usa el componente de clase app\View\Components\AdminLayout.php que a su vez invoca a la vista resources\views\layouts\admin.blade.php
+Tengo un proyecto de Laravel 12 con Livewire y WireUI, te explico de que va para que luego me ayudes con un problema que tengo, después de logearte se nos redirecciona a la vista: resources\views\admin\dashboard.blade.php, que en su interior se usa el componente de clase app\View\Components\AdminLayout.php que a su vez invoca a la vista resources\views\layouts\admin.blade.php
 
 -sobre actualizar films (de abajo a arriba)
-resources\views\admin\films\edit.blade.php
-resources\views\admin\films\actions.blade.php
-app\Livewire\FilmTable.php
 resources\views\admin\films\index.blade.php
+app\Livewire\FilmTable.php tiene una columna acciones que tiene botones para actualizar y borrar, ambos estan definidos en la vista parcial: resources\views\admin\films\actions.blade.php; si precionas en editar se carga la vista resources\views\admin\films\edit.blade.php en la zona de .... 

@@ -13,7 +13,7 @@
     
     @livewire('film-table')
 
-    @push('js')
+    <!-- @push('js')
         <script>
             forms = document.querySelectorAll('.delete-form');
             forms.forEach(form => {                
@@ -36,6 +36,6 @@
                 })
             });
         </script>
-    @endpush
+    @endpush -->
 
 </x-admin-layout>

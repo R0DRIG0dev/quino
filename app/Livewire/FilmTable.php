@@ -4,10 +4,13 @@ namespace App\Livewire;
 
 use Rappasoft\LaravelLivewireTables\DataTableComponent;
 use Rappasoft\LaravelLivewireTables\Views\Column;
+use WireUi\Traits\WireUiActions;
 use App\Models\Film;
 
 class FilmTable extends DataTableComponent
 {
+    use WireUiActions;
+
     protected $model = Film::class;
 
     public function configure(): void
@@ -17,6 +20,22 @@ class FilmTable extends DataTableComponent
     }
 
     public function confirmDelete($id)
+    {
+        $this->dialog()->confirm([
+            'title' => 'Eliminar película',
+            'description' => '¿Seguro que deseas eliminar esta película?',
+            'accept' => [
+                'label' => 'Eliminar',
+                'method' => 'deleteFilm',
+                'params' => $id
+            ],
+            'reject' => [
+                'label' => 'Cancelar'
+            ]
+        ]);
+    }
+
+    public function deleteFilm($id)
     {
         Film::findOrFail($id)->delete();
     }

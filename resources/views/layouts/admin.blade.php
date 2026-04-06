@@ -47,6 +47,9 @@
 
         @livewireScripts
 
+        <x-wire-dialog />
+        <x-wire-notifications />
+
         <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
 
         @if (session('swal'))
@@ -55,7 +58,7 @@
             </script>
         @endif
 
-        @stack('js')
+        <!-- @stack('js') -->
 
     </body>
 </html>

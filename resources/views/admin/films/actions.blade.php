@@ -10,11 +10,9 @@
             Eliminar
         </x-wire-button>
     </form>--}}
-    <x-wire-button 
+    <x-wire-button
         wire:click="confirmDelete({{ $film->id }})"
-        wire:confirm="¿Seguro que deseas eliminar esta película?"
-        red xs
-    >
+        red xs>
         Eliminar
     </x-wire-button>
 </div>
